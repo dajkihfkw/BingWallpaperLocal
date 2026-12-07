@@ -1,0 +1,21 @@
+# ---- .NET build outputs ----
+bin/
+obj/
+obj-csc/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+
+# ---- build/packaging scratch ----
+dist/stage/
+*.zip
+*.nupkg
+
+# ---- local tooling ----
+.idea/
+.vscode/
+*.log

@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>BingWallpaperLocal</AssemblyName>
+    <RootNamespace>BingWallpaperLocal</RootNamespace>
+    <LangVersion>7.3</LangVersion>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <AssemblyVersion>2.0.0.0</AssemblyVersion>
+    <FileVersion>2.0.0.0</FileVersion>
+    <Version>2.0</Version>
+    <Company>BingWallpaperLocal</Company>
+    <Product>BingWallpaperLocal</Product>
+    <Description>Bing daily wallpaper (UHD) for Windows. WinForms, no scripts at runtime.</Description>
+    <Copyright>GPL-3.0</Copyright>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <DebugType>none</DebugType>
+    <Deterministic>true</Deterministic>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <NoWarn>CA1416</NoWarn>
+
+    <!-- Application icon: embedded into the exe as a Win32 icon resource (RT_GROUP_ICON),
+         so Explorer / taskbar / Alt+Tab / the WinForms window all pick it up. The .ico is a
+         single 256x256 PNG-compressed frame (Vista+ format). -->
+    <ApplicationIcon>BingWallpaperLocal.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <!--
+    Reference assemblies only: they are compile-time references and are NOT copied to the
+    output folder, so the produced exe still runs on a plain .NET Framework 4.8 machine.
+  -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+
+</Project>
