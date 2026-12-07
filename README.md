@@ -297,27 +297,29 @@ mock HTTP（正常下载 / UHD 404 回退 / 跨域重定向拒绝 / 元数据超
 
 ## ✅ 验证状态（请阅读）
 
-本项目的初版是在 **Linux 在线环境**中编写的，该环境无法运行 Windows GUI，也无法使用 Windows 的
-`msbuild` / `csc` 编译。因此公开时请如实了解以下状态：
+本项目已在**真实 Windows** 上通过 CI 验证 —— 见 GitHub Actions
+[`build-windows` #47844084101](https://github.com/dajkihfkw/BingWallpaperLocal/actions/runs/47844084101)，
+运行于 `windows-latest`，以下步骤全部 `success`：
 
-**已在构建环境验证**
+| 步骤 | 结果 |
+| --- | --- |
+| `dotnet restore` / `dotnet build -c Release`（真实 Windows + MSBuild） | ✅ 编译通过 |
+| 校验 PE 子系统为 **Windows GUI（2）**，非 Console | ✅ 通过 |
+| 扫描源码与二进制，确认不含 `powershell` / `wscript` / `cscript` / `vbscript` / `Add-Type` / `csc.exe` | ✅ 通过 |
+| 校验应用图标已嵌入（`RT_ICON(3)` + `RT_GROUP_ICON(14)`） | ✅ 通过 |
+| 在真实 Windows 上运行 `--selftest`（32 项断言，离线） | ✅ **全部 PASS** |
 
-- 使用 `.NET SDK` + `Microsoft.NETFramework.ReferenceAssemblies` 交叉编译 `net48` `WinExe`：**编译通过**
-- 产物 PE 头校验：**Subsystem = 2（Windows GUI）**，非 Console
-- 使用 **Mono** 在 Linux 上真实运行 `--selftest`：**32 项全部 PASS**
-- 扫描源码与二进制，确认不含 `powershell` / `wscript` / `cscript` / `vbscript` / `Add-Type` / `csc.exe`
-- 解析 PE 资源目录，确认图标已嵌入：`RT_ICON(3)` + `RT_GROUP_ICON(14)`，256×256 / 32bpp
-- 对照 Microsoft 官方 Task Scheduler Schema 逐项核对任务 XML 的元素顺序与类型
+> 初版曾在 Linux 环境中用 `.NET SDK` + `Microsoft.NETFramework.ReferenceAssemblies` 交叉编译，
+> 并用 Mono 跑通自检；上面这些结论现在已在真实 Windows 上复现。
 
-**尚待在真实 Windows 上确认**
+**仍未经自动化验证**（需要交互式桌面会话，CI 里跑不了）
 
-- GUI 交互细节（窗口布局、高 DPI 表现）
-- 计划任务实际注册 / 删除（`schtasks`）
-- 壁纸设置（`SystemParametersInfo`）在多显示器下的表现
-- UHD 实图下载与 404 回退
+- GUI 实际交互（窗口布局、高 DPI 表现、按钮状态流转）
+- 计划任务的**真实**注册 / 删除（`schtasks` 需要登录用户会话）
+- 壁纸设置（`SystemParametersInfo`）在多显示器下的实际效果
+- UHD 实图**联网**下载与 404 回退（自检使用 mock HTTP，不联网）
 
-仓库已附带 [GitHub Actions workflow](.github/workflows/build-windows.yml)，
-在真实 Windows 上构建并跑自检后即可补齐这部分验证 —— **欢迎提交验证结果或 Issue**。
+如果你在真机上验证了这几项，**欢迎提交 Issue / PR 反馈结果**。
 
 ---
 
